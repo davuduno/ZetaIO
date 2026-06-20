@@ -1,0 +1,17 @@
+{
+  "name": "funcio",
+  "version": "1.0.0",
+  "description": "Func.io — Math territory conquest .io game. Type functions, draw curves, claim territory!",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "mathjs": "^13.0.0",
+    "socket.io": "^4.8.0"
+  },
+  "keywords": ["io-game", "math", "multiplayer", "canvas", "territory"],
+  "license": "MIT"
+}

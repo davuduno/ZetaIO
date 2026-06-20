@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Func.io — Math Territory Conquest</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Load CDN dependencies before modules -->
+    <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/13.2.2/math.min.js"></script>
+</head>
+<body>
+
+    <!-- SCREEN 1: MENU -->
+    <div id="menu-screen" class="screen">
+        <h1 class="title-glow">FUNC.IO</h1>
+        <p class="subtitle">Type functions. Draw curves. Conquer territory.</p>
+        
+        <div class="menu-panel">
+            <input type="text" id="nickname-input" placeholder="Enter your name" maxlength="16" autocomplete="off" spellcheck="false">
+            
+            <div class="color-picker-label">Choose your color:</div>
+            <div class="color-picker">
+                <button class="color-btn" data-color="#ff006e" style="background-color: #ff006e;"></button>
+                <button class="color-btn" data-color="#fb5607" style="background-color: #fb5607;"></button>
+                <button class="color-btn" data-color="#ffbe0b" style="background-color: #ffbe0b;"></button>
+                <button class="color-btn" data-color="#06d6a0" style="background-color: #06d6a0;"></button>
+                <button class="color-btn" data-color="#118ab2" style="background-color: #118ab2;"></button>
+                <button class="color-btn" data-color="#073b4c" style="background-color: #073b4c;"></button>
+                <button class="color-btn" data-color="#8338ec" style="background-color: #8338ec;"></button>
+                <button class="color-btn" data-color="#ff69b4" style="background-color: #ff69b4;"></button>
+                
+                <div class="custom-color-wrapper">
+                    <input type="color" id="color-input" value="#00d4ff">
+                </div>
+            </div>
+            
+            <button id="play-btn" class="glow-btn">Play</button>
+        </div>
+        
+        <div class="menu-footer">Type math. Claim territory. Win.</div>
+    </div>
+
+    <!-- SCREEN 2: GAME -->
+    <div id="game-screen" class="screen">
+        <!-- Main Canvas -->
+        <canvas id="game-canvas"></canvas>
+        
+        <!-- Minimap Canvas -->
+        <div class="minimap-container">
+            <canvas id="minimap-canvas" width="200" height="200"></canvas>
+        </div>
+
+        <!-- Top Bar -->
+        <div class="top-bar glass-panel">
+            <div id="round-status">Waiting for players...</div>
+            <div id="timer-display">5:00</div>
+        </div>
+
+        <!-- Left Sidebar: Controls -->
+        <div class="sidebar left-sidebar glass-panel">
+            <div id="player-info">
+                <div class="player-color-dot"></div>
+                <span class="player-name">Player</span>
+            </div>
+            
+            <div id="area-counter" class="stat-highlight">Territory: 0 sq units</div>
+            
+            <div class="function-input-section">
+                <select id="function-type" class="glass-input">
+                    <option value="y=f(x)">y = f(x)</option>
+                    <option value="x=f(y)">x = f(y)</option>
+                    <option value="polar">r = f(θ)</option>
+                    <option value="parametric">Parametric</option>
+                </select>
+                
+                <!-- Normal single input -->
+                <input type="text" id="function-input" class="glass-input mono-font" placeholder="sin(x) * 3" autocomplete="off" spellcheck="false">
+                
+                <!-- Parametric double input -->
+                <div id="parametric-inputs" style="display: none;">
+                    <div class="param-row">
+                        <span>x(t) =</span> <input type="text" id="param-x-input" class="glass-input mono-font" placeholder="cos(t)" autocomplete="off" spellcheck="false">
+                    </div>
+                    <div class="param-row">
+                        <span>y(t) =</span> <input type="text" id="param-y-input" class="glass-input mono-font" placeholder="sin(t)" autocomplete="off" spellcheck="false">
+                    </div>
+                </div>
+                
+                <button id="submit-btn" class="glow-btn small-btn">
+                    <span>Plot Function</span>
+                    <div id="cooldown-overlay"></div>
+                </button>
+                
+                <div id="function-count" class="text-muted">0 / 6 functions</div>
+            </div>
+            
+            <div class="active-functions-title">Active Functions</div>
+            <div id="function-list" class="function-list-container">
+                <!-- Function items injected here via JS -->
+            </div>
+        </div>
+
+        <!-- Right Sidebar: Leaderboard -->
+        <div class="sidebar right-sidebar glass-panel">
+            <div class="leaderboard-title">LEADERBOARD</div>
+            <div id="leaderboard-list">
+                <!-- Leaderboard items injected here via JS -->
+            </div>
+        </div>
+
+        <!-- Toast Notifications Container -->
+        <div id="toast-container"></div>
+
+        <!-- Spawn Overlay -->
+        <div id="spawn-overlay">
+            <h2 class="pulse-text">Click anywhere on the map to spawn</h2>
+        </div>
+    </div>
+
+    <!-- SCREEN 3: RESULTS -->
+    <div id="results-screen" class="screen">
+        <h1 class="results-title">ROUND OVER</h1>
+        
+        <div class="winner-panel glass-panel">
+            <div class="winner-label">WINNER</div>
+            <div id="winner-display" class="winner-name">---</div>
+        </div>
+        
+        <div class="standings-panel glass-panel">
+            <div class="standings-title">Final Standings</div>
+            <div id="results-list" class="standings-list">
+                <!-- Results items injected here via JS -->
+            </div>
+        </div>
+        
+        <button id="play-again-btn" class="glow-btn">Play Again</button>
+    </div>
+
+    <!-- Main Game Module -->
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
